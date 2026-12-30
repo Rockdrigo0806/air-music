@@ -6,9 +6,14 @@ import { toast } from "./ui.js";
 let recorder = null, recStart = 0, countdownTimer = null;
 
 export function toggleRecord() {
-  if (recorder) recorder.stop();
-  else if (countdownTimer) stopCountdown();
-  else startCountdown();
+  if (recorder || countdownTimer) return stopRecording();
+  startCountdown();
+  updateRecButton(performance.now());
+}
+
+export function stopRecording() {
+  if (countdownTimer) stopCountdown();
+  if (recorder && recorder.state !== "inactive") recorder.stop();
   updateRecButton(performance.now());
 }
 

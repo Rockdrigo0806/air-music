@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- If the camera disconnects during play, Air Strings saves the recording and lets you reconnect without reloading the page.
+
 ## [1.0.0] - 2026-12-30
 
 First public release.
